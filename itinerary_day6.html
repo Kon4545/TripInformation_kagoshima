@@ -143,35 +143,35 @@ document.getElementById('timeline').innerHTML = (day.items||[]).map(item=>{
   const stopsHtml = items.map((item, i) => {
     const color = STOP_COLORS[i % STOP_COLORS.length];
     const isLast = i === items.length - 1;
-    const bdg = item.badge ? `<span class="badge badge-${item.badgeType||'blue'}" style="margin-left:6px">${item.badge}</span>` : '';
+    const bdg = item.badge ? `<span class="badge badge-${item.badgeType||'blue'}" style="margin-left:8px">${item.badge}</span>` : '';
     return `<div style="display:flex;align-items:flex-start">
         <div style="display:flex;flex-direction:column;align-items:center;width:40px;flex-shrink:0">
           <div style="width:34px;height:34px;border-radius:50%;background:${color};display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.2);flex-shrink:0">
             <i class="${item.icon||'fa-solid fa-map-pin'}" style="color:#fff;font-size:.8rem"></i>
           </div>
-          ${!isLast ? `<div style="width:2px;flex:1;min-height:28px;background:repeating-linear-gradient(to bottom,#CBD5E1 0,#CBD5E1 5px,transparent 5px,transparent 10px);margin:4px 0"></div>` : ''}
+          ${!isLast ? `<div style="width:2px;flex:1;min-height:28px;background:repeating-linear-gradient(to bottom,#CBD5E1 0,#CBD5E1 5px,transparent 5px,transparent 10px);margin:8px 0"></div>` : ''}
         </div>
-        <div style="padding-left:12px;padding-bottom:${isLast?'0':'22px'};padding-top:4px;flex:1;min-width:0">
-          <div style="display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin-bottom:2px">
+        <div style="padding-left:16px;padding-bottom:${isLast?'0':'22px'};padding-top:8px;flex:1;min-width:0">
+          <div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:0">
             <span style="width:18px;height:18px;border-radius:50%;background:${color};color:#fff;font-size:.6rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0">${i+1}</span>
             <span style="font-weight:700;color:#1A1A2E;font-size:.93rem;line-height:1.4">${item.title}</span>${bdg}
           </div>
-          ${item.place ? `<div style="font-size:.78rem;color:#7A7068;display:flex;align-items:center;gap:3px;margin-bottom:3px"><i class="fa-solid fa-location-dot" style="color:#ed1b23;font-size:.68rem;flex-shrink:0"></i>${item.place}</div>` : ''}
+          ${item.place ? `<div style="font-size:.78rem;color:#7A7068;display:flex;align-items:center;gap:0;margin-bottom:0"><i class="fa-solid fa-location-dot" style="color:#ed1b23;font-size:.68rem;flex-shrink:0"></i>${item.place}</div>` : ''}
           ${item.desc ? `<div style="font-size:.8rem;color:#5A5650;line-height:1.55">${item.desc}</div>` : ''}
         </div>
       </div>`;
   }).join('');
   el.innerHTML = `
     <div style="background:#fff;border:1px solid #E8E2D8;border-radius:16px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.06)">
-      <div style="background:linear-gradient(135deg,#1A1A2E 0%,#2C3E6B 100%);padding:14px 20px;display:flex;align-items:center;gap:12px">
+      <div style="background:linear-gradient(135deg,#1A1A2E 0%,#2C3E6B 100%);padding:16px 24px;display:flex;align-items:center;gap:16px">
         <div style="width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;flex-shrink:0">
           <i class="fa-solid fa-route" style="color:#fff;font-size:1.1rem"></i>
         </div>
         <div>
           <div style="color:#fff;font-weight:700;font-size:.92rem;letter-spacing:.03em">Day 6 ${t('route.detailMap')}</div>
-          <div style="color:rgba(255,255,255,.55);font-size:.73rem;margin-top:1px">${items.length} ${t('route.spots')}</div>
+          <div style="color:rgba(255,255,255,.55);font-size:.73rem;margin-top:0">${items.length} ${t('route.spots')}</div>
         </div>
-        <div style="margin-left:auto;display:flex;align-items:center;gap:6px">
+        <div style="margin-left:auto;display:flex;align-items:center;gap:8px">
           <div style="width:8px;height:8px;border-radius:50%;background:#ed1b23"></div>
           <div style="width:28px;height:2px;background:rgba(255,255,255,.25);border-radius:2px"></div>
           <i class="fa-solid fa-car" style="color:rgba(255,255,255,.5);font-size:.8rem"></i>
@@ -179,7 +179,7 @@ document.getElementById('timeline').innerHTML = (day.items||[]).map(item=>{
           <div style="width:8px;height:8px;border-radius:50%;background:#2D6A4F"></div>
         </div>
       </div>
-      <div style="padding:20px 20px 16px">
+      <div style="padding:24px 24px 16px">
         ${stopsHtml}
       </div>
     </div>`;

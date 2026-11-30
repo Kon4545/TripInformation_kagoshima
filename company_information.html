@@ -17,20 +17,20 @@
 .goods-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 20px;
+  gap: 24px;
 }
 .goods-card {
   background: var(--white);
   border-radius: 18px;
   box-shadow: 0 2px 16px rgba(26,26,26,.07);
-  padding: 28px 24px 24px;
+  padding: 32px 24px 24px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 16px;
   transition: transform .22s, box-shadow .22s;
 }
 .goods-card:hover { transform: translateY(-4px); box-shadow: 0 8px 30px rgba(26,26,26,.13); }
-.goods-img { width: 100%; height: 180px; border-radius: 12px; overflow: hidden; margin-bottom: 4px; }
+.goods-img { width: 100%; height: 180px; border-radius: 12px; overflow: hidden; margin-bottom: 8px; }
 .goods-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s; }
 .goods-card:hover .goods-img img { transform: scale(1.04); }
 .goods-icon-wrap {
@@ -41,7 +41,7 @@
   color: #fff;
   flex-shrink: 0;
 }
-.goods-card-top { display: flex; align-items: center; gap: 14px; }
+.goods-card-top { display: flex; align-items: center; gap: 16px; }
 .goods-name {
   font-family: var(--font-serif);
   font-size: .95rem;
@@ -70,7 +70,7 @@
   display: inline-block;
   font-size: .68rem;
   font-weight: 700;
-  padding: 3px 10px;
+  padding: 0 8px;
   border-radius: 99px;
   letter-spacing: .05em;
 }
@@ -90,10 +90,10 @@
   background: rgba(255,255,255,.07);
   border: 1px solid rgba(255,255,255,.12);
   border-radius: 16px;
-  padding: 28px 24px;
+  padding: 32px 24px;
   text-align: center;
   text-decoration: none;
-  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
   transition: all .22s;
 }
 .sns-card:hover {
@@ -125,8 +125,8 @@
 }
 .sns-follow-btn {
   display: inline-block;
-  margin-top: 4px;
-  padding: 6px 18px;
+  margin-top: 8px;
+  padding: 8px 16px;
   border-radius: 99px;
   font-size: .75rem;
   font-weight: 700;
@@ -142,15 +142,15 @@
 .emg-main-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 20px;
+  gap: 24px;
   margin-bottom: 40px;
 }
 .emg-card {
   border-radius: 18px;
-  padding: 28px 24px;
+  padding: 32px 24px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 .emg-card.company {
   background: var(--navy);
@@ -198,21 +198,21 @@
   font-weight: 700;
   color: var(--navy);
   margin-bottom: 16px;
-  padding-bottom: 10px;
+  padding-bottom: 8px;
   border-bottom: 2px solid var(--border);
 }
 .emergency-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 14px;
+  gap: 16px;
 }
 .emg-other-card {
   background: var(--cream);
   border-radius: 14px;
-  padding: 18px 18px;
+  padding: 16px 16px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 .emg-other-name {
   font-size: .82rem;
@@ -251,7 +251,7 @@
 }
 .company-table th,
 .company-table td {
-  padding: 14px 20px;
+  padding: 16px 24px;
   text-align: left;
   border-bottom: 1px solid var(--border);
 }
@@ -271,7 +271,7 @@
 .survey-card {
   background: var(--navy);
   border-radius: 18px;
-  padding: 36px 30px;
+  padding: 40px 32px;
   color: #fff;
   display: flex;
   flex-direction: column;
@@ -308,8 +308,8 @@
 .survey-btn {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 14px 28px;
+  gap: 8px;
+  padding: 16px 32px;
   background: #fff;
   color: var(--gold);
   border: 2px solid #fff;
@@ -330,7 +330,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 22px;
+  padding: 8px 24px;
   background: #fff;
   color: var(--navy);
   font-size: .85rem;
@@ -356,7 +356,7 @@
   justify-content: center;
   gap: 8px;
   width: 100%;
-  padding: 11px 16px;
+  padding: 8px 16px;
   background: #ed1b23;
   color: #fff;
   border-radius: 10px;
@@ -364,7 +364,7 @@
   font-weight: 700;
   text-decoration: none;
   transition: background .2s, transform .18s;
-  margin-top: 6px;
+  margin-top: 8px;
   letter-spacing: .02em;
 }
 .goods-cta-btn:hover { background: #9e1016; transform: translateY(-2px); }
@@ -375,7 +375,7 @@
 .page-nav-btn {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 16px;
   background: rgba(255,255,255,.07);
   border: 1px solid rgba(255,255,255,.15);
   border-radius: 12px;
@@ -387,7 +387,7 @@
 }
 .page-nav-btn:hover { background: rgba(255,255,255,.15); border-color: rgba(255,255,255,.4); color: #fff; }
 .page-nav-btn.next { justify-content: flex-end; text-align: right; }
-.nav-label { font-size: .7rem; color: rgba(255,255,255,.75); display: block; margin-bottom: 2px; letter-spacing: .08em; font-weight: 700; }
+.nav-label { font-size: .7rem; color: rgba(255,255,255,.75); display: block; margin-bottom: 0; letter-spacing: .08em; font-weight: 700; }
 .nav-title { font-family: var(--font-serif); font-size: .95rem; font-weight: 700; }
 
 /* ── Responsive ─────────────────────────────────── */
@@ -520,8 +520,8 @@
       <div class="company-table-wrap">
         <table class="company-table" id="companyTable"></table>
       </div>
-      <div id="afterTourCard" style="background:var(--navy);border-radius:18px;padding:28px 24px;display:flex;flex-direction:column;gap:14px;align-items:flex-start">
-        <span style="font-size:.7rem;font-weight:700;letter-spacing:.12em;color:var(--gold-light);text-transform:uppercase"><i class="fa-solid fa-camera-retro" style="margin-right:6px"></i>AFTER THE TOUR</span>
+      <div id="afterTourCard" style="background:var(--navy);border-radius:18px;padding:32px 24px;display:flex;flex-direction:column;gap:16px;align-items:flex-start">
+        <span style="font-size:.7rem;font-weight:700;letter-spacing:.12em;color:var(--gold-light);text-transform:uppercase"><i class="fa-solid fa-camera-retro" style="margin-right:8px"></i>AFTER THE TOUR</span>
         <p style="font-family:var(--font-serif);font-size:1.1rem;font-weight:700;color:var(--gold-light)" data-i18n="company.afterTour.title">ツアー後のコンテンツ</p>
         <p style="font-size:.85rem;color:rgba(255,255,255,.7);line-height:1.7" data-i18n="company.afterTour.desc" data-i18n-html>ツアー写真・動画・アンケート・次のツアーのご案内は<br>「ツアー後」タブからご覧いただけます。</p>
         <a href="post_tour.html" class="after-tour-btn">
@@ -610,7 +610,7 @@ function renderGoods() {
       : '';
     var priceHtml = g.price
       ? '<span class="goods-price">' + esc(g.price) +
-          '<span style="font-size:.68rem;font-weight:400;color:var(--text-muted);margin-left:4px">' + esc(t('goods.taxIncluded')) + '</span>' +
+          '<span style="font-size:.68rem;font-weight:400;color:var(--text-muted);margin-left:8px">' + esc(t('goods.taxIncluded')) + '</span>' +
         '</span>'
       : '';
     var ctaHtml = g.buyUrl
@@ -675,7 +675,7 @@ function renderEmergency() {
   // 会社カード
   var mainHtml =
     '<div class="emg-card company">' +
-      '<span class="emg-card-label"><i class="fa-solid fa-building" style="margin-right:6px"></i>' + esc(t('emg.label.company')) + '</span>' +
+      '<span class="emg-card-label"><i class="fa-solid fa-building" style="margin-right:8px"></i>' + esc(t('emg.label.company')) + '</span>' +
       '<span class="emg-card-name">' + esc(d.company.name) + '</span>' +
       '<span class="emg-phone">' + esc(em.companyPhone) + '</span>' +
       '<div class="emg-info-row"><i class="fa-solid fa-clock"></i>' + esc(em.companyHours) + '</div>' +
@@ -687,7 +687,7 @@ function renderEmergency() {
   guides.forEach(function(g) {
     mainHtml +=
       '<div class="emg-card guide">' +
-        '<span class="emg-card-label"><i class="fa-solid fa-user-tie" style="margin-right:6px"></i>' + esc(t('emg.label.guide')) + '</span>' +
+        '<span class="emg-card-label"><i class="fa-solid fa-user-tie" style="margin-right:8px"></i>' + esc(t('emg.label.guide')) + '</span>' +
         '<span class="emg-card-name">' + esc(g.name) + '</span>' +
         '<span class="emg-phone">' + esc(g.phone) + '</span>' +
         '<div class="emg-info-row"><i class="fa-solid fa-envelope"></i>' + esc(g.email) + '</div>' +

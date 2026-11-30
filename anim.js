@@ -146,16 +146,6 @@
     }).observe(ring, { childList: true, characterData: true, subtree: true });
   }
 
-  /* ── ヒーローのパララックス風の軽い傾き（PCのみ） ── */
-  var tilt = document.querySelector('.ticket-card:not(.ticket-card-lg)');
-  if (tilt && window.matchMedia('(hover: hover)').matches) {
-    tilt.addEventListener('mousemove', function (e) {
-      var r = tilt.getBoundingClientRect();
-      var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-      tilt.style.transform = 'perspective(800px) rotateY(' + x * 7 + 'deg) rotateX(' + -y * 7 + 'deg) translateY(-3px)';
-    });
-    tilt.addEventListener('mouseleave', function () { tilt.style.transform = ''; });
-  }
 
   /* ════════════ 第2弾 ════════════ */
   var tick = function (ms, fn) { // rAFに依存しないタイマー駆動のトゥイーン
@@ -332,4 +322,78 @@
     document.body.classList.add('anim-leave');
     setTimeout(function () { location.href = url.href; }, 260);
   }, true);
+
+  /* ════════════ 第3弾 ════════════ */
+  var lang3 = (typeof getCurrentLang === 'function') ? getCurrentLang() : 'ja';
+  var el3 = function (tag, cls, html) {
+    var n = document.createElement(tag);
+    n.className = cls;
+    if (html) n.innerHTML = html;
+    return n;
+  };
+
+  /* オープニング：ホームを開いた最初の1回だけ */
+  var isHome = !!document.getElementById('countdownBadge');
+  try {
+    if (isHome && !sessionStorage.getItem('animSplash')) {
+      sessionStorage.setItem('animSplash', '1');
+      var go = { ja: 'さあ、出発！', en: "Let's ride!", zh: '出發囉！' };
+      var splash = el3('div', 'anim3-splash', '<div class="anim3-splash-road"><i class="fa-solid fa-motorcycle"></i></div><p></p>');
+      splash.setAttribute('aria-hidden', 'true');
+      splash.querySelector('p').textContent = go[lang3] || go.ja;
+      document.body.appendChild(splash);
+      document.body.classList.add('anim3-splashing');
+      var closed = false;
+      var closeSplash = function () {
+        if (closed) return;
+        closed = true;
+        splash.classList.add('go');
+        document.body.classList.remove('anim3-splashing');
+        setTimeout(function () { splash.remove(); }, 600);
+      };
+      splash.addEventListener('click', closeSplash);
+      setTimeout(closeSplash, 1500);
+    }
+  } catch (err) {}
+
+  /* フッターを走る景色 */
+  var footer = document.querySelector('.site-footer');
+  if (footer) {
+    var html = '<i class="fa-solid fa-mountain mt" style="left:8%"></i><i class="fa-solid fa-mountain-sun mt" style="left:46%"></i><i class="fa-solid fa-mountain mt" style="left:80%"></i>';
+    [[8, 24, 0, 22], [32, 16, -14, 30], [4, 20, -24, 38]].forEach(function (c) {
+      html += '<i class="fa-solid fa-cloud cl" style="top:' + c[0] + 'px;font-size:' + c[1] + 'px;animation-delay:' + c[2] + 's;animation-duration:' + c[3] + 's"></i>';
+    });
+    html += '<div class="road"></div><span class="rider"><i class="fa-solid fa-motorcycle"></i></span><span class="rider second"><i class="fa-solid fa-motorcycle"></i></span>';
+    var scene = el3('div', 'anim3-scene', html);
+    scene.setAttribute('aria-hidden', 'true');
+    footer.insertBefore(scene, footer.firstChild);
+  }
+
+  /* 相棒ライダー：タップで応援メッセージ */
+  var MSG = {
+    ja: ['ブルン！楽しい旅を！', '安全運転でいきましょう！', '水分補給をお忘れなく！', '持ち物チェックは済みましたか？', '今日も最高の景色が待っています！', 'ナイスライド！'],
+    en: ['Vroom! Have a great trip!', 'Ride safe!', 'Remember to stay hydrated!', 'Checked your packing list?', 'Amazing views are waiting!', 'Nice ride!'],
+    zh: ['轟轟！祝旅途愉快！', '安全騎行！', '別忘了補充水分！', '行李清單確認了嗎？', '絕美風景正在等著你！', '騎得好！']
+  };
+  var buddy = el3('button', 'anim3-buddy', '<i class="fa-solid fa-motorcycle"></i>');
+  buddy.type = 'button';
+  buddy.setAttribute('aria-label', 'Cheer');
+  var bubble = null, taps = 0;
+  buddy.addEventListener('click', function () {
+    var list = MSG[lang3] || MSG.ja;
+    buddy.classList.remove('wheelie');
+    void buddy.offsetWidth;
+    buddy.classList.add('wheelie');
+    if (bubble) bubble.remove();
+    bubble = el3('div', 'anim3-bubble');
+    bubble.setAttribute('role', 'status');
+    bubble.textContent = list[taps % list.length];
+    document.body.appendChild(bubble);
+    var mine = bubble;
+    setTimeout(function () { mine.remove(); }, 3200);
+    taps++;
+    if (taps % 5 === 0 && window.animConfetti) window.animConfetti(); // 5回ごとにお祝い
+  });
+  document.body.appendChild(buddy);
+
 })();

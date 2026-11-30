@@ -16,7 +16,7 @@
 .page-nav-btn {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 16px;
   background: rgba(255,255,255,.07);
   border: 1px solid rgba(255,255,255,.15);
   border-radius: 12px;
@@ -28,7 +28,7 @@
 }
 .page-nav-btn:hover { background: rgba(255,255,255,.15); border-color: rgba(255,255,255,.4); color: #fff; }
 .page-nav-btn.next { justify-content: flex-end; text-align: right; }
-.nav-label { font-size: .7rem; color: rgba(255,255,255,.75); display: block; margin-bottom: 2px; letter-spacing: .08em; font-weight: 700; }
+.nav-label { font-size: .7rem; color: rgba(255,255,255,.75); display: block; margin-bottom: 0; letter-spacing: .08em; font-weight: 700; }
 .nav-title { font-family: var(--font-serif); font-size: .95rem; font-weight: 700; }
 @media (max-width: 768px) {
   .page-nav-inner { flex-direction: column; }
@@ -74,7 +74,7 @@
     <h2 class="section-title"><i class="fa-solid fa-list-ol"></i> <span data-i18n="route.detailTitle">詳細行程</span></h2>
 
     <!-- タブバー -->
-    <div id="dayTabBar" style="display:flex;gap:0;border-bottom:2px solid #E8E2D8;margin-bottom:28px"></div>
+    <div id="dayTabBar" style="display:flex;gap:0;border-bottom:2px solid #E8E2D8;margin-bottom:32px"></div>
 
     <!-- Day パネル -->
     <div id="dayPanels"></div>
@@ -222,8 +222,8 @@ function buildDayMeta(idx, total){
 document.getElementById('dayTabBar').innerHTML = DAY_KEYS.map((key, idx) => {
   const num = idx + 1;
   return `<button id="dayTab${num}" onclick="switchDayTab(${num})"
-    style="flex:1;padding:13px 8px;border:none;border-bottom:3px solid ${idx===0?'#ed1b23':'transparent'};margin-bottom:-2px;background:none;cursor:pointer;font-family:inherit;font-size:.92rem;font-weight:700;color:${idx===0?'#ed1b23':'#9A9490'};transition:color .2s,border-color .2s">
-    <i class="fa-solid fa-calendar-day" style="margin-right:5px"></i>Day ${num}
+    style="flex:1;padding:16px 8px;border:none;border-bottom:3px solid ${idx===0?'#ed1b23':'transparent'};margin-bottom:0;background:none;cursor:pointer;font-family:inherit;font-size:.92rem;font-weight:700;color:${idx===0?'#ed1b23':'#9A9490'};transition:color .2s,border-color .2s">
+    <i class="fa-solid fa-calendar-day" style="margin-right:8px"></i>Day ${num}
   </button>`;
 }).join('');
 
@@ -286,17 +286,17 @@ const hotels = d.hotels || (d.hotel ? [d.hotel] : []);
 document.getElementById('hotelCards').innerHTML = hotels.map((h,i) => {
   const nightText = (h.night || '').replace(/（[^）]*）/g,'').replace(/\([^)]*\)/g,'').trim();
   const nightLabel = nightText
-    ? `<div style="display:inline-block;background:var(--gold);color:#fff;font-size:.72rem;font-weight:700;padding:3px 12px;border-radius:99px;margin-bottom:12px;letter-spacing:.06em">${esc(nightText)}</div>`
+    ? `<div style="display:inline-block;background:var(--gold);color:#fff;font-size:.72rem;font-weight:700;padding:0 16px;border-radius:99px;margin-bottom:16px;letter-spacing:.06em">${esc(nightText)}</div>`
     : '';
   const imgHtml = h.image
     ? `<div class="hotel-card-img" style="padding:0;overflow:hidden"><img src="${h.image}" style="width:100%;height:100%;object-fit:cover;display:block"></div>`
     : `<div class="hotel-card-img"><i class="fa-solid fa-hotel"></i></div>`;
   const amenitiesHtml = (h.amenities && h.amenities.length)
-    ? `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:14px">
-        ${h.amenities.map(a => `<span style="display:inline-flex;align-items:center;gap:5px;padding:4px 10px;background:#F5F3EF;border:1px solid #E8E2D8;border-radius:99px;font-size:.76rem;color:#5A5650"><i class="fa-solid fa-check" style="color:#2D6A4F;font-size:.68rem"></i>${esc(a)}</span>`).join('')}
+    ? `<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px">
+        ${h.amenities.map(a => `<span style="display:inline-flex;align-items:center;gap:8px;padding:8px 8px;background:#F5F3EF;border:1px solid #E8E2D8;border-radius:99px;font-size:.76rem;color:#5A5650"><i class="fa-solid fa-check" style="color:#2D6A4F;font-size:.68rem"></i>${esc(a)}</span>`).join('')}
       </div>`
     : '';
-  return `<div class="hotel-card" style="${i > 0 ? 'margin-top:20px' : ''}">
+  return `<div class="hotel-card" style="${i > 0 ? 'margin-top:24px' : ''}">
     ${imgHtml}
     <div class="hotel-card-body">
       ${nightLabel}

@@ -18,7 +18,7 @@
 .page-nav-btn {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 16px;
   background: rgba(255,255,255,.07);
   border: 1px solid rgba(255,255,255,.15);
   border-radius: 12px;
@@ -30,7 +30,7 @@
 }
 .page-nav-btn:hover { background: rgba(255,255,255,.15); border-color: rgba(255,255,255,.4); color: #fff; }
 .page-nav-btn.next { justify-content: flex-end; text-align: right; }
-.nav-label { font-size: .7rem; color: rgba(255,255,255,.75); display: block; margin-bottom: 2px; letter-spacing: .08em; font-weight: 700; }
+.nav-label { font-size: .7rem; color: rgba(255,255,255,.75); display: block; margin-bottom: 0; letter-spacing: .08em; font-weight: 700; }
 .nav-title { font-family: var(--font-serif); font-size: .95rem; font-weight: 700; }
 @media (max-width: 768px) {
   .page-nav-inner { flex-direction: column; }
@@ -82,7 +82,7 @@
   <div id="digitalTicket"></div>
   <div id="ticketModal" class="ticket-modal" onclick="if(event.target===this) closeTicketModal()"></div>
 
-  <div style="display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 28px">
+  <div style="display:flex;gap:16px;flex-wrap:wrap;margin:16px 0 32px">
     <a href="print.html" class="print-save-btn">
       <i class="fa-solid fa-file-pdf"></i> <span data-i18n="print.cta">しおりをPDFで保存する</span>
     </a>
@@ -343,7 +343,7 @@ document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeT
   const maxForecastDate = new Date(today.getTime() + 15 * 86400000);
   if (meetDate > maxForecastDate) {
     document.getElementById('weatherBlock').innerHTML = `
-      <div class="weather-block" style="background:#EFF3FA;border:1px solid #C7D3E8;border-radius:12px;padding:16px 20px;margin-bottom:20px;font-size:.85rem;color:#5A5650;display:flex;align-items:center;gap:10px">
+      <div class="weather-block" style="background:#EFF3FA;border:1px solid #C7D3E8;border-radius:12px;padding:16px 24px;margin-bottom:24px;font-size:.85rem;color:#5A5650;display:flex;align-items:center;gap:8px">
         <i class="fa-solid fa-cloud" style="color:#2C3E6B"></i> ${esc(t('weather.unavailable'))}
       </div>`;
     return;
@@ -357,8 +357,8 @@ document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeT
   const endStr   = endFetch.toISOString().slice(0,10);
 
   document.getElementById('weatherBlock').innerHTML = `
-    <div class="weather-block" id="weatherBlockInner" style="background:#EFF3FA;border:1px solid #C7D3E8;border-radius:12px;padding:18px 20px;margin-bottom:20px">
-      <div style="font-size:.78rem;font-weight:700;color:#2C3E6B;letter-spacing:.06em;margin-bottom:10px"><i class="fa-solid fa-cloud-sun"></i>&ensp;${esc(t('weather.title'))}</div>
+    <div class="weather-block" id="weatherBlockInner" style="background:#EFF3FA;border:1px solid #C7D3E8;border-radius:12px;padding:16px 24px;margin-bottom:24px">
+      <div style="font-size:.78rem;font-weight:700;color:#2C3E6B;letter-spacing:.06em;margin-bottom:8px"><i class="fa-solid fa-cloud-sun"></i>&ensp;${esc(t('weather.title'))}</div>
       <div style="font-size:.85rem;color:#5A5650">${esc(t('weather.loading'))}</div>
     </div>`;
 
@@ -387,19 +387,19 @@ document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeT
       const dt = new Date(dateStr + 'T00:00:00');
       const wLabel = (WEEKDAY[lang] || WEEKDAY.ja)[dt.getDay()];
       const md = (dt.getMonth() + 1) + '/' + dt.getDate();
-      return `<div style="background:#fff;border-radius:10px;padding:12px 10px;text-align:center;min-width:76px;flex:1">
+      return `<div style="background:#fff;border-radius:10px;padding:16px 8px;text-align:center;min-width:76px;flex:1">
         <div style="font-size:.72rem;color:#8A8478;font-weight:700">${md} (${wLabel})</div>
-        <i class="fa-solid ${icon}" style="color:${color};font-size:1.4rem;margin:6px 0;display:block"></i>
+        <i class="fa-solid ${icon}" style="color:${color};font-size:1.4rem;margin:8px 0;display:block"></i>
         <div style="font-size:.82rem;font-weight:700;color:#1A1A2E">${Math.round(daily.temperature_2m_max[i])}°<span style="color:#8A8478;font-weight:500">/${Math.round(daily.temperature_2m_min[i])}°</span></div>
       </div>`;
     }).join('');
     document.getElementById('weatherBlockInner').innerHTML = `
-      <div style="font-size:.78rem;font-weight:700;color:#2C3E6B;letter-spacing:.06em;margin-bottom:10px"><i class="fa-solid fa-cloud-sun"></i>&ensp;${esc(t('weather.title'))}</div>
+      <div style="font-size:.78rem;font-weight:700;color:#2C3E6B;letter-spacing:.06em;margin-bottom:8px"><i class="fa-solid fa-cloud-sun"></i>&ensp;${esc(t('weather.title'))}</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">${cardsHtml}</div>`;
   }).catch(() => {
     const el = document.getElementById('weatherBlockInner');
     if (el) el.innerHTML = `
-      <div style="font-size:.78rem;font-weight:700;color:#2C3E6B;letter-spacing:.06em;margin-bottom:10px"><i class="fa-solid fa-cloud-sun"></i>&ensp;${esc(t('weather.title'))}</div>
+      <div style="font-size:.78rem;font-weight:700;color:#2C3E6B;letter-spacing:.06em;margin-bottom:8px"><i class="fa-solid fa-cloud-sun"></i>&ensp;${esc(t('weather.title'))}</div>
       <div style="font-size:.85rem;color:#9B1B1B"><i class="fa-solid fa-triangle-exclamation"></i> ${esc(t('weather.error'))}</div>`;
   });
 })();
@@ -476,11 +476,11 @@ document.getElementById('meetingCards').innerHTML = mc.map(c=>`
   if (!sh.enabled) return;
   const pickupsHtml = (sh.pickups || []).map(p => `
     <div class="shuttle-pickup-item" style="flex-direction:column;align-items:stretch">
-      <div style="display:flex;align-items:flex-start;gap:12px">
+      <div style="display:flex;align-items:flex-start;gap:16px">
         <div class="shuttle-pickup-icon"><i class="fa-solid fa-bus"></i></div>
         <div class="shuttle-pickup-body" style="flex:1">
-          <div class="shuttle-pickup-place"><i class="fa-solid fa-location-dot" style="color:#B86A00;margin-right:4px"></i>${esc(p.place)}</div>
-          ${p.time ? `<div class="shuttle-pickup-time"><i class="fa-solid fa-clock" style="margin-right:4px"></i>${esc(p.time)}</div>` : ''}
+          <div class="shuttle-pickup-place"><i class="fa-solid fa-location-dot" style="color:#B86A00;margin-right:8px"></i>${esc(p.place)}</div>
+          ${p.time ? `<div class="shuttle-pickup-time"><i class="fa-solid fa-clock" style="margin-right:8px"></i>${esc(p.time)}</div>` : ''}
           ${p.note ? `<div class="shuttle-pickup-note">${esc(p.note)}</div>` : ''}
         </div>
       </div>
@@ -493,7 +493,7 @@ document.getElementById('meetingCards').innerHTML = mc.map(c=>`
   document.getElementById('shuttleBlock').innerHTML = `
     <div class="shuttle-block">
       <div class="shuttle-header"><i class="fa-solid fa-van-shuttle"></i>${esc(t('shuttle.header'))}</div>
-      <div style="background:#FFF8EC;border:1px solid #F5C97A;border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:.88rem;color:#7A4500;display:flex;align-items:center;gap:8px">
+      <div style="background:#FFF8EC;border:1px solid #F5C97A;border-radius:8px;padding:8px 16px;margin-bottom:16px;font-size:.88rem;color:#7A4500;display:flex;align-items:center;gap:8px">
         <i class="fa-solid fa-flag" style="color:#9e1016;flex-shrink:0"></i>
         ${esc(t('shuttle.staffNote'))}
       </div>
@@ -538,7 +538,7 @@ if (vehicles.length) {
     const metaHtml = metaRows.map(r =>
       `<div class="hotel-meta-item"><i class="fa-solid ${r[0]}"></i>${esc(r[1])}${esc(r[2])}</div>`
     ).join('');
-    return `<div class="hotel-card" style="${i > 0 ? 'margin-top:20px' : ''}">
+    return `<div class="hotel-card" style="${i > 0 ? 'margin-top:24px' : ''}">
       ${imgHtml}
       <div class="hotel-card-body">
         <h3>${esc(v.name)}</h3>
