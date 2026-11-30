@@ -174,7 +174,7 @@ if (!d.postTour || !d.postTour.enabled) {
 }
 // Page title
 document.getElementById('pageTitle').textContent = t('title.index') + ' | ' + d.basic.tourTitle;
-document.getElementById('hCompanyName').textContent = d.company.name.toUpperCase() || 'MOTO TOURS JAPAN株式会社';
+document.getElementById('hCompanyName').textContent = d.company.name.replace(/株式会社|股份有限公司|Co\.,?\s*Ltd\.?/gi, '').trim().toUpperCase() || 'MOTO TOURS JAPAN';
 // Hero
 document.getElementById('heroTitle').innerHTML = d.basic.tourTitle.replace('・','<span style="color:var(--white)">・</span>');
 // Hero background（動画が設定されていれば動画、なければ画像。ズーム演出＋スクロール連動のパララックス付き）

@@ -743,7 +743,7 @@ function renderCompany() {
 ───────────────────────────────────────────── */
 function renderCommon() {
   var d = getData();
-  document.getElementById('hCompanyName').textContent   = d.company.name.toUpperCase() || 'MOTO TOURS JAPAN株式会社';
+  document.getElementById('hCompanyName').textContent   = d.company.name.replace(/株式会社|股份有限公司|Co\.,?\s*Ltd\.?/gi, '').trim().toUpperCase() || 'MOTO TOURS JAPAN';
   document.getElementById('fCompanyName').textContent   = d.company.name;
   document.getElementById('fCompanyNameEn').textContent = d.company.nameEn;
   document.getElementById('fYear').textContent          = new Date().getFullYear();
