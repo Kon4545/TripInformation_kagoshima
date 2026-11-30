@@ -1295,10 +1295,7 @@ function makeGuideRow(item, idx) {
     <div class="form-grid">
       <div class="form-group"><label class="form-label">添乗員名</label><input class="form-input gd-name" value="${esc(item.name||'')}"></div>
       <div class="form-group"><label class="form-label">役職</label><input class="form-input gd-title" value="${esc(item.title||'')}"></div>
-      <div class="form-group"><label class="form-label">電話番号</label><input class="form-input gd-phone" value="${esc(item.phone||'')}" placeholder="080-XXXX-XXXX"></div>
-      <div class="form-group"><label class="form-label">メールアドレス</label><input class="form-input gd-email" value="${esc(item.email||'')}" placeholder="name@example.com"></div>
-      <div class="form-group"><label class="form-label">LINE ID</label><input class="form-input gd-line" value="${esc(item.lineId||'')}" placeholder="@xxxxxxxx"></div>
-    </div>
+      <div class="form-group"><label class="form-label">電話番号</label><input class="form-input gd-phone" value="${esc(item.phone||'')}" placeholder="080-XXXX-XXXX"></div>    </div>
     ${isFirst ? `
     <div class="form-group" style="margin-top:4px">
       <label class="form-label">ご挨拶文 <span style="font-size:.72rem;font-weight:400;color:#8A8478">（改行はそのまま反映・1人目のみ表示）</span></label>
@@ -1337,10 +1334,7 @@ function getGuides() {
   return [...document.querySelectorAll('#guidesList .sched-item')].map(row => ({
     name:     row.querySelector('.gd-name')?.value.trim()     || '',
     title:    row.querySelector('.gd-title')?.value.trim()    || '',
-    phone:    row.querySelector('.gd-phone')?.value.trim()    || '',
-    email:    row.querySelector('.gd-email')?.value.trim()    || '',
-    lineId:   row.querySelector('.gd-line')?.value.trim()     || '',
-    greeting: row.querySelector('.gd-greeting')?.value        || '',
+    phone:    row.querySelector('.gd-phone')?.value.trim()    || '',    greeting: row.querySelector('.gd-greeting')?.value        || '',
   })).filter(g => g.name);
 }
 
@@ -2348,7 +2342,7 @@ const ADMIN_SHARED_FIELD_NAMES = {
   url:1, mapUrl:1, mapEmbed:1, meetMapUrl:1, endMapUrl:1,
   phone:1, email:1, fax:1, image:1, heroBgImage:1, heroVideoUrl:1,
   badgeType:1, tagType:1, time:1, checkin:1, checkout:1, price:1,
-  platform:1, handle:1, buyUrl:1, lineId:1, enabled:1, isHighlight:1, isRestStop:1, streetViewUrl:1,
+  platform:1, handle:1, buyUrl:1, enabled:1, isHighlight:1, isRestStop:1, streetViewUrl:1,
   embedCode:1, src:1, nameEn:1, albumUrl:1, albumExpiry:1, mapReviewUrl:1,
   meetDateISO:1, tourEndDateISO:1, meetLat:1, meetLng:1,
   label:1,

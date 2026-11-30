@@ -1279,3 +1279,13 @@ body.anim3-splashing .hero *, body.anim3-splashing .anim-rider-pass { animation-
   .header-inner .lang-switch-btn { padding-left: 8px; padding-right: 8px; }
   .header-logo-img { display: none; }
 }
+
+/* 搭乗券：マウスを重ねると飛び出して、タップできることを伝える */
+.ticket-card:not(.ticket-card-lg) { transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease, opacity .7s ease, translate .7s cubic-bezier(.2,.8,.2,1), scale .7s cubic-bezier(.2,.8,.2,1); }
+.ticket-card:not(.ticket-card-lg):focus-visible { transform: translateY(-6px) scale(1.015); box-shadow: 0 16px 34px rgba(158,16,22,.35); }
+@media (hover: hover) {
+  .ticket-card:not(.ticket-card-lg):hover { transform: translateY(-6px) scale(1.015); box-shadow: 0 16px 34px rgba(158,16,22,.35); }
+  .ticket-card:not(.ticket-card-lg):hover .ticket-expand-hint { color: #fff; scale: 1.6; }
+}
+.ticket-card:not(.ticket-card-lg):active { transform: scale(.98); }
+.ticket-expand-hint { transition: color .2s ease, scale .3s cubic-bezier(.2,.9,.3,1.4); }
