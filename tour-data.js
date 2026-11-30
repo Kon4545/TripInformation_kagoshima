@@ -1020,9 +1020,10 @@ const TOUR_DATA = {
       }
     ]
   },
-  "highlights": [
+  "gallery": [
     {
-      "title": {
+      "src": "images/highlight_1.webp",
+      "caption": {
         "ja": "桜島",
         "en": "Izu Skyline",
         "zh": "伊豆天空之路",
@@ -1030,22 +1031,11 @@ const TOUR_DATA = {
           "en": "Izu Skyline",
           "zh": "伊豆天空之路"
         }
-      },
-      "desc": {
-        "ja": "見る角度で表情を変える、旅の景色を彩る桜島",
-        "en": "A signature scenic route of Izu, offering an exhilarating ride with views of Mt. Fuji and Sagami Bay.",
-        "zh": "伊豆代表性的絕景路線，可一邊眺望富士山與相模灣，一邊享受暢快騎乘。",
-        "_auto": {
-          "en": "A signature scenic route of Izu, offering an exhilarating ride with views of Mt. Fuji and Sagami Bay.",
-          "zh": "伊豆代表性的絕景路線，可一邊眺望富士山與相模灣，一邊享受暢快騎乘。"
-        }
-      },
-      "icon": "fa-solid fa-mountain",
-      "color": "#ed1b23",
-      "image": "images/highlight_1.webp"
+      }
     },
     {
-      "title": {
+      "src": "images/highlight_2.webp",
+      "caption": {
         "ja": "指宿スカイライン",
         "en": "Hamamatsuya (Hakone Yosegi Marquetry)",
         "zh": "濱松屋（箱根寄木細工）",
@@ -1053,22 +1043,11 @@ const TOUR_DATA = {
           "en": "Hamamatsuya (Hakone Yosegi Marquetry)",
           "zh": "濱松屋（箱根寄木細工）"
         }
-      },
-      "desc": {
-        "ja": "緑豊かな山あいを駆ける、南薩摩のツーリングロード",
-        "en": "A shop where you can feel the charm of Hakone's traditional Yosegi marquetry craftsmanship alongside the artisans' skill.",
-        "zh": "在這裡可以透過職人的精湛技藝，感受箱根傳統工藝「寄木細工」的魅力。",
-        "_auto": {
-          "en": "A shop where you can feel the charm of Hakone's traditional Yosegi marquetry craftsmanship alongside the artisans' skill.",
-          "zh": "在這裡可以透過職人的精湛技藝，感受箱根傳統工藝「寄木細工」的魅力。"
-        }
-      },
-      "icon": "fa-solid fa-motorcycle",
-      "color": "#ed1b23",
-      "image": "images/highlight_2.webp"
+      }
     },
     {
-      "title": {
+      "src": "images/highlight_3.webp",
+      "caption": {
         "ja": "仙厳園",
         "en": "Sengen Garden",
         "zh": "Sengen Garden",
@@ -1076,19 +1055,7 @@ const TOUR_DATA = {
           "en": "Sengen Garden",
           "zh": "Sengen Garden"
         }
-      },
-      "desc": {
-        "ja": "桜島と錦江湾を庭の景色に取り込んだ、壮大な大名庭園",
-        "en": "Spectacular daimyo garden with views of Sakurajima and Kinko Bay",
-        "zh": "壯觀的大名花園，可欣賞櫻島和近江灣的美景",
-        "_auto": {
-          "en": "Spectacular daimyo garden with views of Sakurajima and Kinko Bay",
-          "zh": "壯觀的大名花園，可欣賞櫻島和近江灣的美景"
-        }
-      },
-      "icon": "fa-solid fa-torii-gate",
-      "color": "#ed1b23",
-      "image": "images/highlight_3.webp"
+      }
     }
   ],
   "hotels": [

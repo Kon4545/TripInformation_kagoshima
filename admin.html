@@ -167,7 +167,7 @@ body{font-family:'Noto Sans JP',sans-serif;background:#9e1016;color:#1A1A2E;min-
       <div class="sidebar-item" id="addDayNavBtn" onclick="addDayPanel()" style="color:#ed1b23"><i class="fa-solid fa-plus"></i> 行程日を追加</div>
       <div class="sidebar-item" onclick="showTab('hotel')"><i class="fa-solid fa-hotel"></i> 宿泊施設</div>
       <div class="sidebar-item" onclick="showTab('vehicle')"><i class="fa-solid fa-motorcycle"></i> 車両情報</div>
-      <div class="sidebar-item" onclick="showTab('highlights')"><i class="fa-solid fa-sparkles"></i> ハイライト</div>
+      <div class="sidebar-item" onclick="showTab('gallery')"><i class="fa-solid fa-image"></i> ツアーギャラリー</div>
       <div class="sidebar-section">注意事項</div>
       <div class="sidebar-item" onclick="showTab('checklist')"><i class="fa-solid fa-suitcase-rolling"></i> 持ち物リスト</div>
       <div class="sidebar-item" onclick="showTab('tips')"><i class="fa-solid fa-lightbulb"></i> Travel Tips</div>
@@ -549,15 +549,21 @@ body{font-family:'Noto Sans JP',sans-serif;background:#9e1016;color:#1A1A2E;min-
         <button class="btn-add" onclick="addVehicleItem()"><i class="fa-solid fa-plus"></i> 車両を追加</button>
       </div>
 
-      <!-- ── ハイライト ── -->
-      <div id="tab-highlights" class="tab-panel">
-        <div class="panel-title"><i class="fa-solid fa-sparkles"></i> ツアーハイライト</div>
-        <div style="background:#FFF8EC;border:1px solid #F5C97A;border-radius:10px;padding:12px 16px;margin-bottom:18px;font-size:.82rem;color:#7A4500;display:flex;align-items:flex-start;gap:8px">
-          <i class="fa-solid fa-circle-info" style="flex-shrink:0;margin-top:2px"></i>
-          <span>ハイライトは<strong>アイコン＋カラー</strong>のイラスト形式で表示されます。タイトル・説明文・アイコン・カラーを設定してください。アイコンは <a href="https://fontawesome.com/icons" target="_blank" style="color:#7A4500">Font Awesome</a> のクラス名を使用します。</span>
+      <!-- ── ツアーギャラリー ── -->
+      <div id="tab-gallery" class="tab-panel">
+        <div class="panel-title"><i class="fa-solid fa-image"></i> ツアーギャラリー</div>
+        <div style="background:#FFF8EC;border:1px solid #F5C97A;border-radius:8px;padding:16px;margin-bottom:16px;font-size:.82rem;color:#7A4500;line-height:1.7">
+          全体行程ページに、ツアーの様子の写真を一覧で表示します。<br>
+          写真は <strong>images フォルダ</strong>に入れて、そのファイルパス（例：<code>images/tour_01.jpg</code>）を入力してください。枚数に上限はありません。
         </div>
-        <div id="highlightsList"></div>
-        <button class="btn-add" onclick="addHighlightItem()"><i class="fa-solid fa-plus"></i> ハイライト追加</button>
+        <div class="form-group" style="background:#fff;border:1.5px dashed #E8E2D8;border-radius:8px;padding:16px;margin-bottom:16px">
+          <label class="form-label">まとめて追加（1行に1つのパス）</label>
+          <textarea id="galleryBulk" class="form-textarea" style="min-height:96px;font-family:monospace;font-size:.78rem" placeholder="images/tour_01.jpg&#10;images/tour_02.jpg&#10;images/tour_03.jpg"></textarea>
+          <button type="button" class="btn-add" style="margin-top:8px" onclick="addGalleryBulk()"><i class="fa-solid fa-plus"></i> 入力したパスをまとめて追加</button>
+        </div>
+        <div id="galleryCount" style="font-size:.8rem;font-weight:700;margin-bottom:8px"></div>
+        <div id="galleryList"></div>
+        <button class="btn-add" onclick="addGalleryItem()"><i class="fa-solid fa-plus"></i> 写真を1枚追加</button>
       </div>
 
       <!-- ── 持ち物リスト ── -->
@@ -1221,8 +1227,8 @@ function initForms(){
   buildQuickLinks(d.quickLinks || []);
   // FAQ
   buildFaqItems(d.faq || []);
-  // Highlights
-  buildHighlights(d.highlights);
+  // Gallery（旧「ハイライト」の画像があるデータは、そのまま写真として引き継ぐ）
+  buildGallery(d.gallery || (d.highlights || []).filter(h => h.image).map(h => ({src:h.image, caption:h.title})));
   // Checklist
   buildChecklistGroups(d.checklist);
   // Tips
@@ -1507,124 +1513,80 @@ function showTabById(id){
   navItem?.classList.add('active');
 }
 
-// ── Highlights ────────────────────────────────────────────────
-function buildHighlights(items){
-  const el=document.getElementById('highlightsList'); el.innerHTML='';
-  (items||[]).forEach(item=>{
-    const row=document.createElement('div'); row.className='sched-item';
-    const initColor = item.color||'#9e1016';
-    row.innerHTML=`
-      <div class="sched-item-header">
-        <div class="sched-item-title"><i class="fa-solid fa-sparkles" style="color:#ed1b23"></i>&ensp;ハイライト</div>
-        <button class="btn-remove" onclick="this.closest('.sched-item').remove()"><i class="fa-solid fa-trash"></i></button>
+// ── Tour Gallery（写真はファイルパスで指定） ───────────────────
+// Windowsからコピーしたパス（"C:\\…\\images\\a.jpg"）も images/a.jpg の形に直す
+function normalizeImagePath(v){
+  let p = String(v || '').trim().replace(/^["']+|["']+$/g, '').replace(/\\/g, '/');
+  if (/^https?:\/\//i.test(p)) return p;
+  const i = p.toLowerCase().lastIndexOf('/images/');
+  if (i >= 0) p = p.slice(i + 1);
+  return p;
+}
+function makeGalleryRow(item){
+  const row = document.createElement('div');
+  row.className = 'sched-item gal-row';
+  row.innerHTML = `
+    <div style="display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap">
+      <div class="gal-preview" style="width:120px;height:88px;border-radius:8px;border:1.5px dashed #C0C0C0;background:#F4F2EF;overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#999;font-size:.72rem;text-align:center"></div>
+      <div style="flex:1;min-width:200px">
+        <div class="form-group" style="margin-bottom:8px"><label class="form-label">写真のファイルパス</label><input class="form-input gal-src" value="${esc(item.src||'')}" placeholder="例：images/tour_01.jpg" style="font-family:monospace;font-size:.78rem"></div>
+        <div class="form-group" style="margin-bottom:0"><label class="form-label">キャプション（任意）</label><input class="form-input gal-caption" value="${esc(item.caption||'')}"></div>
       </div>
-      <div style="display:flex;gap:16px;align-items:flex-start;margin-bottom:4px">
-        <!-- イラストプレビュー -->
-        <div class="hl-illust-preview" style="width:70px;height:70px;flex-shrink:0;border-radius:12px;background:linear-gradient(145deg,${esc(initColor)},${esc(initColor)}bb);display:flex;align-items:center;justify-content:center;font-size:1.8rem;color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.15)">
-          <i class="${esc(item.icon||'fa-solid fa-star')}"></i>
-        </div>
-        <div style="flex:1">
-          <div class="form-grid">
-            <div class="form-group"><label class="form-label">タイトル</label><input class="form-input hl-title" value="${esc(item.title||'')}"></div>
-            <div class="form-group"><label class="form-label">説明</label><input class="form-input hl-desc" value="${esc(item.desc||'')}"></div>
-            <div class="form-group">
-              <label class="form-label">アイコン</label>
-              ${iconFieldHtml('hl-icon', item.icon, 'fa-solid fa-star', 'updateHlPreview(this)')}
-            </div>
-            <div class="form-group">
-              <label class="form-label">カラー (#hex)</label>
-              <div style="display:flex;gap:8px;align-items:center">
-                <input type="color" class="hl-color-picker" value="${esc(initColor)}" style="width:36px;height:32px;border:1px solid #D0D9EC;border-radius:6px;cursor:pointer;padding:2px;flex-shrink:0" oninput="syncHlColor(this)">
-                <input class="form-input hl-color" value="${esc(initColor)}" placeholder="#9e1016" style="font-family:monospace" oninput="syncHlColorText(this)">
-              </div>
-            </div>
-          </div>
-        </div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <button type="button" class="btn-remove gal-up" title="上へ"><i class="fa-solid fa-chevron-up"></i></button>
+        <button type="button" class="btn-remove gal-down" title="下へ"><i class="fa-solid fa-chevron-down"></i></button>
+        <button type="button" class="btn-remove gal-del" title="削除"><i class="fa-solid fa-trash"></i></button>
       </div>
-      <input type="hidden" class="hl-image" value="">
-      <div style="padding-top:10px;border-top:1px solid #F0EDE8">
-        <div style="font-size:.78rem;font-weight:700;color:#5A5650;margin-bottom:8px;letter-spacing:.05em;text-transform:uppercase">写真（任意）</div>
-        <div style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap">
-          <div class="hl-img-preview" style="width:130px;height:90px;border-radius:8px;border:1.5px dashed #C0C0C0;background:#F4F2EF;overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#aaa;font-size:.7rem;text-align:center;line-height:1.5">
-            <span><i class="fa-solid fa-image" style="font-size:1.3rem;display:block;margin-bottom:3px"></i>未設定</span>
-          </div>
-          <div style="flex:1;min-width:200px">
-            <div style="display:flex;gap:8px;margin-bottom:6px">
-              <button type="button" class="hl-img-clear-btn" style="padding:7px 12px;background:#fff;color:#9B1B1B;border:1.5px solid #9B1B1B;border-radius:7px;font-size:.78rem;font-weight:700;cursor:pointer;font-family:inherit;display:none"><i class="fa-solid fa-xmark"></i> 削除</button>
-            </div>
-            <div style="font-size:.72rem;color:#8A8478;margin-bottom:6px">設定するとアイコンの代わりに写真がカード上部に表示されます</div>
-            <label class="form-label" style="font-size:.72rem">ファイルパスを入力（images フォルダに写真をアップロードしてください）</label>
-            <input type="text" class="form-input hl-img-path" placeholder="例：images/highlight-1.jpg">
-          </div>
-        </div>
-      </div>`;
-    // イラストプレビューをリアルタイム更新
-    const preview = row.querySelector('.hl-illust-preview');
-    row.querySelector('.hl-icon').addEventListener('input', function(){
-      preview.innerHTML = `<i class="${esc(this.value.trim()||'fa-solid fa-star')}"></i>`;
-    });
-    row.querySelector('.hl-color').addEventListener('input', function(){
-      const c = this.value.trim();
-      if(/^#[0-9a-fA-F]{3,6}$/.test(c)){
-        preview.style.background = `linear-gradient(145deg,${c},${c}bb)`;
-        row.querySelector('.hl-color-picker').value = c;
-      }
-    });
-    row.querySelector('.hl-color-picker').addEventListener('input', function(){
-      row.querySelector('.hl-color').value = this.value;
-      preview.style.background = `linear-gradient(145deg,${this.value},${this.value}bb)`;
-    });
-    // 写真の配線（images フォルダに置いた写真をパスで参照する）
-    const hlHiddenImg  = row.querySelector('.hl-image');
-    const hlImgPreview = row.querySelector('.hl-img-preview');
-    const hlClearBtn   = row.querySelector('.hl-img-clear-btn');
-    const hlPathInput  = row.querySelector('.hl-img-path');
-    function setHlImg(data){
-      hlHiddenImg.value = data;
-      if(data){
-        hlImgPreview.innerHTML = `<img src="${data}" style="width:100%;height:100%;object-fit:cover;display:block">`;
-        hlClearBtn.style.display = '';
-      } else {
-        hlImgPreview.innerHTML = '<span><i class="fa-solid fa-image" style="font-size:1.3rem;display:block;margin-bottom:3px"></i>未設定</span>';
-        hlClearBtn.style.display = 'none';
-      }
-    }
-    hlPathInput.value = (item.image||'').indexOf('data:')===0 ? '' : (item.image||'');
-    if(item.image) setHlImg(item.image);
-    hlClearBtn.addEventListener('click', ()=>{ hlPathInput.value=''; setHlImg(''); });
-    hlPathInput.addEventListener('input', ()=>setHlImg(hlPathInput.value.trim()));
-    el.appendChild(row);
-  });
+    </div>`;
+  const input = row.querySelector('.gal-src');
+  const preview = row.querySelector('.gal-preview');
+  function showPreview(){
+    preview.textContent = '';
+    if (!input.value.trim()) { preview.textContent = '未設定'; return; }
+    const img = document.createElement('img');
+    img.style.cssText = 'width:100%;height:100%;object-fit:cover;display:block';
+    img.loading = 'lazy';
+    img.onerror = () => { preview.textContent = '画像が見つかりません'; };
+    img.src = input.value.trim();
+    preview.appendChild(img);
+  }
+  input.addEventListener('input', showPreview);
+  input.addEventListener('change', () => { input.value = normalizeImagePath(input.value); showPreview(); });
+  row.querySelector('.gal-del').addEventListener('click', () => { row.remove(); updateGalleryCount(); });
+  row.querySelector('.gal-up').addEventListener('click', () => { if (row.previousElementSibling) row.parentElement.insertBefore(row, row.previousElementSibling); });
+  row.querySelector('.gal-down').addEventListener('click', () => { if (row.nextElementSibling) row.parentElement.insertBefore(row.nextElementSibling, row); });
+  showPreview();
+  return row;
 }
-function addHighlightItem(){ buildHighlights([...getHighlights(), {title:'',desc:'',icon:'fa-solid fa-star',color:'#9e1016',image:''}]); }
-function getHighlights(){
-  return [...document.querySelectorAll('#highlightsList .sched-item')].map(row=>({
-    title: row.querySelector('.hl-title')?.value||'',
-    desc:  row.querySelector('.hl-desc')?.value||'',
-    icon:  row.querySelector('.hl-icon')?.value||'fa-solid fa-star',
-    color: row.querySelector('.hl-color')?.value||'#9e1016',
-    image: row.querySelector('.hl-image')?.value||''
-  }));
+function updateGalleryCount(){
+  document.getElementById('galleryCount').textContent = '登録枚数：' + document.querySelectorAll('#galleryList .gal-row').length + '枚';
 }
-function updateHlPreview(input){
-  const row = input.closest('.sched-item');
-  const preview = row.querySelector('.hl-illust-preview');
-  if (preview) preview.innerHTML = `<i class="${esc(input.value.trim()||'fa-solid fa-star')}"></i>`;
+function buildGallery(items){
+  const el = document.getElementById('galleryList'); el.innerHTML = '';
+  (items || []).forEach(item => el.appendChild(makeGalleryRow(item)));
+  updateGalleryCount();
 }
-function syncHlColor(picker){
-  const row = picker.closest('.sched-item');
-  row.querySelector('.hl-color').value = picker.value;
-  const p = row.querySelector('.hl-illust-preview');
-  if(p) p.style.background = `linear-gradient(145deg,${picker.value},${picker.value}bb)`;
+function addGalleryItem(){
+  document.getElementById('galleryList').appendChild(makeGalleryRow({}));
+  updateGalleryCount();
 }
-function syncHlColorText(input){
-  const row = input.closest('.sched-item');
-  const val = input.value.trim();
-  const picker = row.querySelector('.hl-color-picker');
-  if(/^#[0-9a-fA-F]{6}$/.test(val) && picker) picker.value = val;
-  const p = row.querySelector('.hl-illust-preview');
-  if(p && /^#[0-9a-fA-F]{3,6}$/.test(val)) p.style.background = `linear-gradient(145deg,${val},${val}bb)`;
+function addGalleryBulk(){
+  const box = document.getElementById('galleryBulk');
+  const paths = box.value.split(/\r?\n/).map(normalizeImagePath).filter(Boolean);
+  if (!paths.length) { showToast('追加するパスを入力してください'); return; }
+  const el = document.getElementById('galleryList');
+  paths.forEach(src => el.appendChild(makeGalleryRow({src})));
+  box.value = '';
+  updateGalleryCount();
+  showToast(paths.length + '枚を追加しました。「保存」で反映されます。');
 }
+function getGallery(){
+  return [...document.querySelectorAll('#galleryList .gal-row')].map(row => ({
+    src:     normalizeImagePath(row.querySelector('.gal-src')?.value),
+    caption: row.querySelector('.gal-caption')?.value.trim() || ''
+  })).filter(p => p.src);
+}
+
 // カラーピッカー ⇄ テキスト入力 の汎用同期（直後の兄弟要素としてペア配置されている前提）
 function syncGenericColor(picker){
   const text = picker.nextElementSibling;
@@ -2312,7 +2274,8 @@ function collectData(){
   d.vehicles = getVehicles();
   d.quickLinks = getQuickLinks();
   d.faq = getFaqItems();
-  d.highlights = getHighlights();
+  d.gallery = getGallery();
+  delete d.highlights;
   d.checklist = getChecklistGroups();
   d.tips = getTips();
   d.emergency = { companyPhone:g('f_emgPhone'), companyHours:g('f_emgHours'), companyAddress:g('f_emgAddress'), companyEmail:g('f_emgEmail'), alert:g('f_emgAlert'), steps:getEmgSteps(), others:getEmgOthers() };

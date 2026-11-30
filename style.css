@@ -1289,3 +1289,31 @@ body.anim3-splashing .hero *, body.anim3-splashing .anim-rider-pass { animation-
 }
 .ticket-card:not(.ticket-card-lg):active { transform: scale(.98); }
 .ticket-expand-hint { transition: color .2s ease, scale .3s cubic-bezier(.2,.9,.3,1.4); }
+
+/* ── ツアーギャラリー ── */
+.gal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+.gal-item { position: relative; display: block; padding: 0; border: none; border-radius: 16px; overflow: hidden; aspect-ratio: 4 / 3; background: #EAE4DA; cursor: pointer; box-shadow: 0 8px 24px rgba(0,0,0,.1); transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease, opacity .7s ease, translate .7s cubic-bezier(.2,.8,.2,1), scale .7s cubic-bezier(.2,.8,.2,1); }
+.gal-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
+.gal-caption { position: absolute; left: 0; right: 0; bottom: 0; padding: 32px 16px 8px; background: linear-gradient(transparent, rgba(0,0,0,.72)); color: #fff; font-size: .82rem; font-weight: 700; text-align: left; }
+.gal-item:focus-visible { transform: translateY(-6px) scale(1.015); outline: 3px solid #ed1b23; outline-offset: 2px; }
+@media (hover: hover) {
+  .gal-item:hover { transform: translateY(-6px) scale(1.015); box-shadow: 0 16px 34px rgba(158,16,22,.28); }
+  .gal-item:hover img { transform: scale(1.08); }
+}
+@media (max-width: 640px) {
+  .gal-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .gal-item { border-radius: 8px; }
+}
+.gal-box { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; padding: 64px 16px; background: rgba(0,0,0,.92); }
+.gal-box figure { max-width: 100%; text-align: center; }
+.gal-box img { max-width: min(960px, 100%); max-height: calc(100vh - 176px); border-radius: 8px; animation: galZoom .35s cubic-bezier(.2,.9,.3,1.2); }
+.gal-box figcaption { margin-top: 8px; color: #fff; font-size: .88rem; }
+.gal-btn { position: absolute; z-index: 1; width: 48px; height: 48px; border: none; border-radius: 50%; background: rgba(255,255,255,.18); color: #fff; font-size: 1.2rem; cursor: pointer; }
+.gal-btn:hover { background: rgba(255,255,255,.36); }
+.gal-close { top: 16px; right: 16px; }
+.gal-prev { left: 16px; top: 50%; translate: 0 -50%; }
+.gal-next { right: 16px; top: 50%; translate: 0 -50%; }
+@keyframes galZoom { from { opacity: 0; scale: .85; } to { opacity: 1; scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .gal-box img { animation: none; } }
+@media print { .gal-box { display: none !important; } }
+.gal-box[hidden], .gal-item[hidden] { display: none; }

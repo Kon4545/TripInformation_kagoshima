@@ -1,5 +1,9 @@
 // 旅のしおり：楽しいUIアニメーション（スクロール登場・進捗バイク・波紋・火花・紙吹雪・トップへ戻る）
-(function () {
+(function (init) {
+  // スケルトンスクリーン表示中は始めない（隠れている間に登場アニメーションが終わらないように）
+  if (window.skeletonReady) window.skeletonReady.then(init);
+  else init();
+})(function () {
   'use strict';
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce) return;
@@ -14,7 +18,7 @@
   var REVEAL = [
     ['.section-head, .section-title, .page-banner h1, .page-banner p', ''],
     ['.card, .hl-card, .hotel-card, .goods-card, .quick-link-card, .info-card, .sns-card, .spot-card, .emg-card, .guide-contact-card, .vehicle-card', 'anim-zoom'],
-    ['.pt-photo-card, .pt-video-card, .pt-nexttour-card, .include-box, .checklist-box, .step-item, .cl-item, .shuttle-block', 'anim-zoom'],
+    ['.gal-item, .pt-photo-card, .pt-video-card, .pt-nexttour-card, .include-box, .checklist-box, .step-item, .cl-item, .shuttle-block', 'anim-zoom'],
     ['.ticket-card, .customer-banner, .greeting-box, .progress-panel, .alert, .company-table, .map-wrap, .meeting-map-block', ''],
     ['.day-strip, .acc-item, #faqList > div, .pt-album-btn', ''],
     ['.tl-item', 'anim-left']
@@ -396,4 +400,4 @@
   });
   document.body.appendChild(buddy);
 
-})();
+});
