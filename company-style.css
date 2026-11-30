@@ -1,0 +1,83 @@
+/* 会社情報ページの整理版デザイン（白 × 赤はそのまま）。
+   元に戻すには company_information.html の「新デザイン」の2行を削除する。
+   HTML本体と既存のCSSは変更していない。余白は8の倍数。 */
+
+/* ── 見出し：中央揃えで統一 ── */
+.section-head { text-align: center; margin-bottom: 40px; }
+.section-divider { display: none; }
+.section-eyebrow { font-size: .74rem; font-weight: 700; letter-spacing: .24em; color: #ed1b23 !important; margin-bottom: 8px; }
+.section-head .section-title { flex-direction: column; justify-content: center; gap: 16px; color: #9e1016 !important; margin-bottom: 16px; }
+.section-head .section-title::after { flex: none; width: 48px; height: 4px; border-radius: 99px; background: #ed1b23; transform-origin: center; }
+.section-head .section-subtitle { font-size: .88rem; line-height: 1.8; color: #6B625F !important; }
+#goodsNoteText { display: inline-block; margin-top: 16px; padding: 8px 24px; border-radius: 99px; background: #fff; border: 1px solid #F4C7C9; color: #9e1016 !important; font-weight: 700; }
+
+.emergency-section, .sns-section { background: #fff; padding: 72px 0; }
+.goods-section, .company-section { background: #FAF7F2; padding: 72px 0; }
+
+/* 共通のカード */
+.emg-card.guide, .emg-other-card, .goods-card, .sns-card, .company-table-wrap {
+  background: #fff; border: 1px solid #F0E4E4; border-radius: 16px; box-shadow: 0 8px 24px rgba(158,16,22,.06);
+}
+
+/* ── 緊急連絡先 ── */
+.emg-main-grid { gap: 16px; margin-bottom: 48px; }
+.emg-card { align-items: center; text-align: center; gap: 8px; }
+.emg-card.company { background: linear-gradient(135deg, #ed1b23 0%, #9e1016 100%); border-radius: 16px; padding: 40px 24px 32px; flex-direction: row; flex-wrap: wrap; justify-content: center; column-gap: 32px; box-shadow: 0 16px 32px rgba(158,16,22,.2); }
+.emg-card.company > .emg-card-label, .emg-card.company > .emg-card-name, .emg-card.company > .emg-phone { flex-basis: 100%; }
+.emg-card.company .emg-card-label { color: rgba(255,255,255,.88); }
+.emg-card.company .emg-card-name { font-size: 1.2rem; }
+.emg-card.company .emg-phone { color: #fff; font-size: clamp(2rem, 5vw, 2.8rem); line-height: 1.3; margin-bottom: 16px; padding-bottom: 24px; border-bottom: 1px solid rgba(255,255,255,.24); }
+.emg-card.company .emg-info-row { opacity: 1; color: #fff; }
+.emg-card.company .emg-info-row i { color: #fff; }
+
+.emg-card.guide { color: #3A2E2E; padding: 32px 16px 24px; border-top: 4px solid #ed1b23; }
+.emg-card.guide .emg-card-label { display: inline-block; padding: 0 16px; border-radius: 99px; background: #FFF0F0; color: #c5151b; letter-spacing: .08em; line-height: 2.2; }
+.emg-card.guide .emg-card-name { margin-top: 8px; color: #3A2E2E; }
+.emg-card.guide .emg-phone { color: #c5151b; font-size: 1.6rem; }
+
+.emg-others-title { display: flex; align-items: center; justify-content: center; border-bottom: none; color: #9e1016; margin-bottom: 16px; }
+.emergency-grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.emg-other-card { align-items: center; text-align: center; background: #FFF8F8; box-shadow: none; padding: 24px 16px; }
+.emg-other-phone { color: #c5151b; font-size: 1.6rem; white-space: nowrap; }
+.emg-other-note { color: #7A6E6B; }
+
+/* ── グッズ ── */
+.goods-card { padding: 16px 16px 24px; }
+.goods-img { height: 208px; background: #fff; margin-bottom: 0; }
+.goods-card-top, .goods-desc, .goods-footer { padding: 0 8px; }
+.goods-icon-wrap { width: 40px; height: 40px; border-radius: 50%; font-size: 1rem; background: #FFF0F0 !important; color: #c5151b; }
+.goods-footer { border-top: 1px dashed #F0DCDC; padding-top: 16px; }
+.goods-price { color: #c5151b; font-size: 1.28rem; }
+
+/* ── SNS（白地に） ── */
+.sns-grid { grid-template-columns: repeat(auto-fit, minmax(224px, 1fr)); max-width: 880px; margin: 0 auto; }
+.sns-card:hover { background: #fff; border-color: #ed1b23; }
+.sns-platform { color: #9e1016; font-size: 1.04rem; }
+.sns-handle { color: #8A7E7B; }
+.sns-desc { color: #5A4E4C; flex: 1; }
+.sns-follow-btn { margin-top: 16px; padding: 8px 32px; background: #ed1b23; border-color: #ed1b23; color: #fff; }
+.sns-card:hover .sns-follow-btn { background: #9e1016; }
+
+/* ── 会社概要 ── */
+.company-inner { align-items: stretch; gap: 24px; }
+.company-table th { width: 120px; background: #FFF5F5; color: #9e1016; }
+.company-table th, .company-table td { border-bottom-color: #F0E4E4; }
+#afterTourCard { background: linear-gradient(135deg, #ed1b23 0%, #9e1016 100%) !important; border-radius: 16px !important; align-items: center !important; justify-content: center; text-align: center; padding: 40px 32px !important; }
+#afterTourCard > span, #afterTourCard > p { color: #fff !important; }
+
+/* 「ツアー後」非公開で案内カードが無いときは、表を中央に1列で表示 */
+.company-inner:has(#afterTourCard[style*="display: none"]) { grid-template-columns: minmax(0, 720px); justify-content: center; }
+
+@media (max-width: 768px) {
+  .emergency-section, .goods-section, .sns-section, .company-section { padding: 56px 0; }
+  .emergency-grid { grid-template-columns: 1fr; }
+  .emg-card.company { flex-direction: column; gap: 8px; padding: 32px 16px 24px; }
+  .emg-card.company > .emg-card-label, .emg-card.company > .emg-card-name, .emg-card.company > .emg-phone { flex-basis: auto; }
+  .emg-card.company > .emg-phone { align-self: stretch; }
+  .emg-card.company .emg-info-row { text-align: left; }
+  .company-table th, .company-table td { padding-left: 16px; padding-right: 16px; }
+  .company-table th { width: 96px; white-space: normal; }
+}
+@media (max-width: 480px) {
+  .sns-grid { grid-template-columns: 1fr; }
+}

@@ -410,6 +410,9 @@
   .emergency-grid { grid-template-columns: 1fr; }
 }
 </style>
+<!-- 新デザイン（この2行を削除すると元のデザインに戻る） -->
+<link rel="stylesheet" href="company-style.css" id="companyNewDesign">
+<script>if (/[?&]design=old/.test(location.search)) document.getElementById('companyNewDesign').disabled = true;</script>
 </head>
 <body>
 <script src="skeleton.js"></script>
