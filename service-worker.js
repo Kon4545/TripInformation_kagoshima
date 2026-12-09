@@ -1,6 +1,6 @@
 // MOTO TOURS JAPAN 旅のしおり ── オフライン対応用 Service Worker
 // キャッシュバージョンを上げると、古いキャッシュは activate 時に自動削除される
-const CACHE_NAME = 'mtj-shiori-v68';
+const CACHE_NAME = 'mtj-shiori-v70';
 
 const PRECACHE_URLS = [
   'index.html',
@@ -16,6 +16,7 @@ const PRECACHE_URLS = [
   'itinerary_day6.html',
   'itinerary_day7.html',
   'print.html',
+  'booklet.html',
   'style.css',
   'company-style.css',
   'i18n.js',
