@@ -230,6 +230,12 @@ if ((em.steps || []).length) sections.push({ title: t('emergency.title'), icon: 
   ...em.steps.map((s, i) => el(`<div class="step"><div class="n">${i + 1}</div><div><b>${esc(s.title)}</b><p>${esc(s.desc)}</p></div></div>`))
 ] });
 
+// オリジナルグッズ（会社情報ページと同じ内容）
+if ((d.goods || []).length) sections.push({ title: t('goods.title'), icon: 'fa-bag-shopping', newPage: true, blocks: [
+  ...(d.goodsNote ? [el(`<div class="blk sos">${esc(String(d.goodsNote).trim())}</div>`)] : []),
+  ...d.goods.map(g => el(`<div class="blk card">${g.image ? `<div class="img" style="background-image:url('${esc(g.image)}');background-size:contain;background-color:#fff;width:40mm;height:30mm"></div>` : ''}<div style="flex:1"><h3>${esc(g.name)}</h3><div class="m">${esc(g.desc)}</div><div style="margin-top:8px;display:flex;align-items:baseline;gap:8px">${g.price ? `<span style="font-family:'Noto Serif JP',serif;font-size:12pt;font-weight:700;color:var(--red-dark)">${esc(g.price)}</span><span style="font-size:7pt;color:var(--sub)">${esc(t('goods.taxIncluded'))}</span>` : ''}</div></div></div>`))
+] });
+
 /* ── ページ送り：ブロックが入らなければ次のページへ ── */
 const pages = [];
 function newPage(cls) {
@@ -336,7 +342,7 @@ function render(mode) {
 document.querySelectorAll('.bk-mode').forEach(b => b.addEventListener('click', () => { history.replaceState(null, '', '?mode=' + b.dataset.mode); render(b.dataset.mode); }));
 
 // フォントと画像が揃ってからページ送り（高さが確定してから測る）
-const imgs = [d.basic.heroBgImage, ...hotels.map(h => h.image), ...(d.vehicles || []).map(v => v.image)].filter(Boolean);
+const imgs = [d.basic.heroBgImage, ...hotels.map(h => h.image), ...(d.vehicles || []).map(v => v.image), ...(d.goods || []).map(g => g.image)].filter(Boolean);
 const loadImg = src => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = src; });
 const nextTick = ms => new Promise(r => setTimeout(r, ms));
 Promise.all([document.fonts.ready, ...imgs.map(loadImg)]).then(async () => {
